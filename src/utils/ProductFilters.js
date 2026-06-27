@@ -14,7 +14,7 @@ const ProductFilters = ({
 }) => {
   return (
     <motion.div 
-      className="bg-white/80 backdrop-blur-xl border border-gray-200/50 rounded-3xl p-6 mb-12 shadow-xl"
+      className="bg-[#121212] border border-[#1E5B3A]/20 rounded-3xl p-6 mb-12 shadow-2xl"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.2 }}
@@ -30,7 +30,7 @@ const ProductFilters = ({
             placeholder="Buscar por nombre..."
             value={searchTerm}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full pl-12 pr-4 py-3 bg-gray-50/80 border border-gray-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all duration-300 text-gray-900 placeholder-gray-500 font-medium"
+            className="w-full pl-12 pr-4 py-3 bg-black/40 border border-[#1E5B3A]/20 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-[#00B04E]/30 focus:border-[#00B04E] transition-all duration-300 text-white placeholder-gray-450 font-medium"
           />
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
         </div>
@@ -42,11 +42,11 @@ const ProductFilters = ({
             id="filter-category"
             value={selectedCategory}
             onChange={(e) => onCategoryChange(e.target.value)}
-            className="appearance-none w-full pl-12 pr-4 py-3 bg-gray-50/80 border border-gray-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all duration-300 text-gray-900 font-medium cursor-pointer"
+            className="appearance-none w-full pl-12 pr-10 py-3 bg-black/40 border border-[#1E5B3A]/20 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-[#00B04E]/30 focus:border-[#00B04E] transition-all duration-300 text-white font-medium cursor-pointer"
           >
-            <option value="">Todas las Categorías</option>
+            <option value="" className="bg-[#121212] text-white">Todas las Categorías</option>
             {categories.map(category => (
-              <option key={category} value={category}>{category}</option>
+              <option key={category} value={category} className="bg-[#121212] text-white">{category}</option>
             ))}
           </select>
           <Filter className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
@@ -59,11 +59,11 @@ const ProductFilters = ({
             id="filter-material"
             value={selectedMaterial}
             onChange={(e) => onMaterialChange(e.target.value)}
-            className="appearance-none w-full pl-12 pr-4 py-3 bg-gray-50/80 border border-gray-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all duration-300 text-gray-900 font-medium cursor-pointer"
+            className="appearance-none w-full pl-12 pr-10 py-3 bg-black/40 border border-[#1E5B3A]/20 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-[#00B04E]/30 focus:border-[#00B04E] transition-all duration-300 text-white font-medium cursor-pointer"
           >
-            <option value="">Todos los Materiales</option>
+            <option value="" className="bg-[#121212] text-white">Todos los Materiales</option>
             {materialTypes.map(material => (
-              <option key={material} value={material}>{material}</option>
+              <option key={material} value={material} className="bg-[#121212] text-white">{material}</option>
             ))}
           </select>
           <Filter className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />

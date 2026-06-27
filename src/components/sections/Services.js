@@ -1,49 +1,51 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Recycle, Truck, Factory, Shield, Zap, Globe } from 'lucide-react';
+import useTranslation from '../../hooks/useTranslation';
 
 const Services = () => {
+  const { t } = useTranslation();
   const services = [
     {
       icon: Recycle,
       title: 'Reciclaje de Metales Ferrosos',
       description: 'Procesamiento especializado de hierro, acero y otros metales magnéticos con tecnología de separación magnética avanzada.',
-      color: 'from-[#00B04E] to-[#86B500]'
+      color: 'from-[#00B04E] to-[#1E5B3A]'
     },
     {
       icon: Zap,
       title: 'Metales No Ferrosos',
       description: 'Recuperación eficiente de aluminio, cobre, bronce, latón y otros metales preciosos mediante procesos de separación por densidad.',
-      color: 'from-[#F6AB00] to-[#00B04E]'
+      color: 'from-[#DFD600] to-[#00B04E]'
     },
     {
       icon: Truck,
       title: 'Recolección y Transporte',
       description: 'Servicio de recolección programada con flota especializada y contenedores certificados para diferentes tipos de metales.',
-      color: 'from-[#86B500] to-[#F6AB00]'
+      color: 'from-[#1E5B3A] to-[#DFD600]'
     },
     {
       icon: Factory,
       title: 'Procesamiento Industrial',
       description: 'Instalaciones de última generación con capacidad para procesar grandes volúmenes manteniendo los más altos estándares de calidad.',
-      color: 'from-[#00B04E] to-[#272724]'
+      color: 'from-[#00B04E] to-slate-900'
     },
     {
       icon: Shield,
       title: 'Certificación Ambiental',
       description: 'Todos nuestros procesos cumplen con normativas ambientales internacionales y proporcionamos certificados de reciclaje.',
-      color: 'from-[#272724] to-[#86B500]'
+      color: 'from-slate-900 to-[#1E5B3A]'
     },
     {
       icon: Globe,
       title: 'Consultoría Sostenible',
       description: 'Asesoramiento especializado para empresas que buscan implementar programas de reciclaje y reducir su huella de carbono.',
-      color: 'from-[#F6AB00] to-[#272724]'
+      color: 'from-[#DFD600] to-slate-900'
     }
   ];
 
   return (
-    <section id="servicios" className="relative bg-gradient-to-r from-[#F6AB00]/20 via-[#FFFFFF] to-[#00B04E]/20 py-16">
+    <section id="servicios" className="relative bg-[#000000] py-20 border-t border-[#1E5B3A]/20">
       <div className="container mx-auto px-4">
         <motion.div 
           className="text-center mb-16"
@@ -52,12 +54,11 @@ const Services = () => {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl font-bold text-[#272724] mb-4">
-            Nuestros Servicios
+          <h2 className="text-4xl font-black text-white mb-4">
+            {t("services", "title")}
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Ofrecemos soluciones integrales de reciclaje con tecnología de vanguardia 
-            y un compromiso inquebrantable con la sostenibilidad ambiental
+          <p className="text-lg text-gray-400 max-w-3xl mx-auto">
+            {t("services", "subtitle")}
           </p>
         </motion.div>
 
@@ -65,30 +66,30 @@ const Services = () => {
           {services.map((service, index) => (
             <motion.div
               key={index}
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 group"
+              className="bg-[#121212]/90 rounded-2xl p-8 border border-[#1E5B3A]/20 hover:border-[#00B04E]/30 shadow-2xl transition-all duration-300 group"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               viewport={{ once: true }}
-              whileHover={{ scale: 1.05, y: -10 }}
+              whileHover={{ scale: 1.03, y: -5 }}
             >
               <div className={`w-16 h-16 bg-gradient-to-r ${service.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
                 <service.icon className="w-8 h-8 text-white" />
               </div>
               
-              <h3 className="text-xl font-bold text-[#272724] mb-4 group-hover:text-[#00B04E] transition-colors duration-300">
+              <h3 className="text-xl font-bold text-white mb-4 group-hover:text-[#00B04E] transition-colors duration-300">
                 {service.title}
               </h3>
               
-              <p className="text-gray-600 leading-relaxed mb-6">
+              <p className="text-gray-400 leading-relaxed mb-6">
                 {service.description}
               </p>
               
               <motion.button 
-                className="text-[#00B04E] font-semibold hover:text-[#86B500] transition-colors duration-300 flex items-center space-x-2 group-hover:translate-x-2"
+                className="text-[#00B04E] font-semibold hover:text-[#DFD600] transition-colors duration-300 flex items-center space-x-2 group-hover:translate-x-2"
                 whileHover={{ x: 5 }}
               >
-                <span>Saber Más</span>
+                <span>{t("services", "learnMore")}</span>
                 <span>→</span>
               </motion.button>
             </motion.div>

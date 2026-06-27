@@ -6,20 +6,22 @@ import { Facebook, Instagram, Linkedin, Link as LinkIcon, Mail, Phone, MapPin } 
 
 // Iconos externos (TikTok)
 import { FaTiktok } from "react-icons/fa";
+import useTranslation from "../hooks/useTranslation";
 
 const Footer = () => {
+  const { t } = useTranslation();
   const quickLinks = [
-    { name: "Inicio", href: "#inicio" },
-    { name: "Nosotros", href: "#nosotros" },
-    { name: "Servicios", href: "#servicios" },
-    { name: "Productos", href: "#productos" },
+    { name: t("footer", "inicio"), href: "#inicio" },
+    { name: t("footer", "nosotros"), href: "#nosotros" },
+    { name: t("footer", "serviciosLink"), href: "#servicios" },
+    { name: t("footer", "productosLink"), href: "#productos" },
   ];
 
   const services = [
-    { name: "Reciclaje Ferroso", href: "#" },
-    { name: "Reciclaje No Ferroso", href: "#" },
-    { name: "Recolección Industrial", href: "#" },
-    { name: "Consultoría Ambiental", href: "#" },
+    { name: t("footer", "ferrous"), href: "#" },
+    { name: t("footer", "nonFerrous"), href: "#" },
+    { name: t("footer", "collection"), href: "#" },
+    { name: t("footer", "consulting"), href: "#" },
   ];
 
   const socialLinks = [
@@ -33,7 +35,7 @@ const Footer = () => {
   const goToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
-    <footer className="bg-[#272724] text-white">
+    <footer className="bg-[#000000] text-white border-t border-[#1E5B3A]/20">
       <div className="container mx-auto px-4 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
@@ -48,7 +50,7 @@ const Footer = () => {
               onClick={goToTop}
             >
               {/* Logo */}
-              <div className="w-12 sm:w-16 h-12 sm:h-16 rounded-full bg-black border-2 border-white flex items-center justify-center overflow-hidden">
+              <div className="w-12 sm:w-16 h-12 sm:h-16 rounded-full bg-slate-900 border border-white/10 flex items-center justify-center overflow-hidden">
                 <img
                   src="recumet.png"
                   alt="RECUMET"
@@ -57,17 +59,16 @@ const Footer = () => {
               </div>
 
               {/* Texto slogan */}
-              <div className="hidden lg:flex flex-col">
-                <span className="text-2xl font-bold">RECUMET BOLIVIA SRL</span>
-                <span className="text-sm font-light text-gray-300">
-                  Especialistas en reciclaje
+              <div className="hidden lg:flex flex-col text-left">
+                <span className="text-xl font-extrabold text-white">RECUMET</span>
+                <span className="text-xs font-bold text-[#00B04E] uppercase tracking-wider">
+                  {t("footer", "tagline")}
                 </span>
               </div>
             </div>
 
-            <p className="text-gray-300 leading-relaxed mb-6">
-              Líderes en reciclaje inteligente de metales ferrosos y no ferrosos. 
-              Transformamos residuos en recursos valiosos para un futuro sostenible.
+            <p className="text-gray-400 text-sm leading-relaxed mb-6">
+              {t("footer", "description")}
             </p>
 
             {/* Redes sociales */}
@@ -77,11 +78,11 @@ const Footer = () => {
                   key={index}
                   href={social.href}
                   aria-label={social.label}
-                  className={`w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center transition-colors duration-300 ${social.color}`}
+                  className={`w-10 h-10 bg-slate-900 border border-white/5 rounded-full flex items-center justify-center transition-colors duration-300 ${social.color}`}
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                 >
-                  <social.icon className="w-5 h-5" />
+                  <social.icon className="w-5 h-5 text-white" />
                 </motion.a>
               ))}
             </div>
@@ -94,13 +95,13 @@ const Footer = () => {
             transition={{ duration: 0.6, delay: 0.1 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-xl font-bold mb-6">Enlaces Rápidos</h3>
+            <h3 className="text-xl font-bold mb-6 text-white">{t("footer", "quickLinks")}</h3>
             <ul className="space-y-3">
               {quickLinks.map((link, index) => (
                 <li key={index}>
                   <motion.a
                     href={link.href}
-                    className="text-gray-300 hover:text-[#00B04E] transition-colors duration-300"
+                    className="text-gray-400 hover:text-[#00B04E] text-sm transition-colors duration-300"
                     whileHover={{ x: 5 }}
                   >
                     {link.name}
@@ -117,13 +118,13 @@ const Footer = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-xl font-bold mb-6">Servicios</h3>
+            <h3 className="text-xl font-bold mb-6 text-white">{t("footer", "services")}</h3>
             <ul className="space-y-3">
               {services.map((service, index) => (
                 <li key={index}>
                   <motion.a
                     href={service.href}
-                    className="text-gray-300 hover:text-[#00B04E] transition-colors duration-300"
+                    className="text-gray-400 hover:text-[#00B04E] text-sm transition-colors duration-300"
                     whileHover={{ x: 5 }}
                   >
                     {service.name}
@@ -140,23 +141,23 @@ const Footer = () => {
             transition={{ duration: 0.6, delay: 0.3 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-xl font-bold mb-6">Contacto</h3>
-            <div className="space-y-4">
+            <h3 className="text-xl font-bold mb-6 text-white">{t("footer", "contactTitle")}</h3>
+            <div className="space-y-4 text-left">
               <div className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-[#00B04E] mt-1 flex-shrink-0" />
-                <span className="text-gray-300">
+                <span className="text-gray-400 text-sm">
                   123 Industrial Ave <br />
                   Zona Industrial Norte <br />
-                  Ciudad, País
+                  Cochabamba, Bolivia
                 </span>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-[#00B04E] flex-shrink-0" />
-                <span className="text-gray-300">+(591) 69422892</span>
+                <span className="text-gray-400 text-sm">+(591) 69422892</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-[#00B04E] flex-shrink-0" />
-                <span className="text-gray-300">info@recumetbolivia.com</span>
+                <span className="text-gray-400 text-sm">info@recumetbolivia.com</span>
               </div>
             </div>
           </motion.div>
@@ -164,21 +165,21 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <motion.div
-          className="border-t border-gray-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center"
+          className="border-t border-[#1E5B3A]/20 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.4 }}
           viewport={{ once: true }}
         >
-          <p className="text-gray-400 text-sm mb-4 md:mb-0">
-            © 2025 RECUMET BOLIVIA · Powered by CloudPC Smart Technology
+          <p className="text-gray-500 text-sm mb-4 md:mb-0">
+            {t("footer", "copyright")}
           </p>
           <div className="flex items-center space-x-6">
-            <a href="#" className="text-gray-400 hover:text-[#00B04E] text-sm transition-colors duration-300">
-              Política de Privacidad
+            <a href="#" className="text-gray-500 hover:text-[#00B04E] text-sm transition-colors duration-300">
+              {t("footer", "privacy")}
             </a>
-            <a href="#" className="text-gray-400 hover:text-[#00B04E] text-sm transition-colors duration-300">
-              Términos de Servicio
+            <a href="#" className="text-gray-500 hover:text-[#00B04E] text-sm transition-colors duration-300">
+              {t("footer", "terms")}
             </a>
           </div>
         </motion.div>

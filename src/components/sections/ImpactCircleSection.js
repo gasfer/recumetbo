@@ -19,10 +19,10 @@ const MATERIAL_COLORS = [
   "#607D8B",
 ];
 const COMPANIES_COLORS = [
-  "#81C784",
+  "#00B04E",
   "#64B5F6",
-  "#FFB74D",
-  "#BA68C8",
+  "#DFD600",
+  "#1E5B3A",
   "#4DB6AC",
   "#A1887F",
   "#AED581",
@@ -30,11 +30,11 @@ const COMPANIES_COLORS = [
   "#7986CB",
 ];
 const EMPLOYEES_COLORS = [
-  "#8BC34A",
-  "#64B5F6",
-  "#FFB74D",
-  "#BA68C8",
-  "#4DB6AC",
+  "#00B04E",
+  "#1E5B3A",
+  "#DFD600",
+  "#546E7A",
+  "#607D8B",
 ];
 
 const materialData = [
@@ -113,11 +113,11 @@ const DonutChart = ({
 
   return (
     <div
-      className="flex flex-col items-center justify-start w-full max-w-sm mx-auto p-4 
-                 bg-white rounded-3xl shadow-xl relative transition hover:shadow-2xl"
+      className="flex flex-col items-center justify-start w-full max-w-sm mx-auto p-6 
+                 bg-[#121212] rounded-3xl border border-[#1E5B3A]/20 shadow-2xl relative transition hover:border-[#00B04E]/30 duration-300"
     >
       {/* Título arriba centrado */}
-      <h3 className="text-xl font-bold text-[#272724] text-center mb-3">
+      <h3 className="text-xl font-bold text-white text-center mb-3">
         {title}
       </h3>
 
@@ -134,7 +134,7 @@ const DonutChart = ({
                 key={i}
                 d={path}
                 fill={colors[i % colors.length]}
-                stroke="#fff"
+                stroke="#121212"
                 strokeWidth="2"
                 onMouseEnter={() => setHoveredIndex(i)}
                 onMouseLeave={() => setHoveredIndex(null)}
@@ -146,7 +146,7 @@ const DonutChart = ({
                   cursor: "pointer",
                   filter:
                     hoveredIndex === i
-                      ? "drop-shadow(0px 0px 6px rgba(0,0,0,0.5))"
+                      ? "drop-shadow(0px 0px 6px rgba(0,176,78,0.5))"
                       : "none",
                 }}
               />
@@ -156,8 +156,8 @@ const DonutChart = ({
             cx="100"
             cy="100"
             r="50"
-            fill="white"
-            stroke="#E5E7EB"
+            fill="#000000"
+            stroke="rgba(255,255,255,0.05)"
             strokeWidth="2"
           />
           <text
@@ -166,7 +166,7 @@ const DonutChart = ({
             textAnchor="middle"
             dominantBaseline="middle"
             className="font-bold text-[#00B04E]"
-            style={{ fontSize: "15px" }}
+            style={{ fontSize: "14px" }}
           >
             {centerText}
           </text>
@@ -199,7 +199,7 @@ const DonutChart = ({
       </AnimatePresence>
 
       {/* Leyenda */}
-      <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 max-w-xs">
+      <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 max-w-xs text-left">
         {segments.map((seg, i) => (
           <div key={i} className="flex items-center gap-1.5">
             <Circle
@@ -209,7 +209,7 @@ const DonutChart = ({
                 fill: colors[i % colors.length],
               }}
             />
-            <span className="text-gray-700 text-sm">{seg.label}</span>
+            <span className="text-gray-400 text-sm font-medium">{seg.label}</span>
           </div>
         ))}
       </div>
@@ -219,20 +219,22 @@ const DonutChart = ({
 
 const DonutSection = () => {
   return (
-    <div className="min-h-screen  py-10 flex items-center justify-center relative bg-gradient-to-r from-[#F6AB00]/20 via-[#FFFFFF] to-[#00B04E]/20 py-16"> 
+    <div className="py-20 flex items-center justify-center relative bg-[#000000] border-t border-[#1E5B3A]/20"> 
     
       <motion.div
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        whileInView={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
         className="container mx-auto px-4"
+        viewport={{ once: true }}
       >
-        <div className="text-center mb-5">
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-wide mb-4 drop-shadow">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl md:text-5xl font-black text-white tracking-wide mb-4 drop-shadow">
             Nuestro Impacto Sostenible
-          </h1>
-          <p className="text-lg text-black max-w-2xl mx-auto drop-shadow">
-“Nuestro trabajo diario impulsa un impacto positivo en empresas privadas y públicas, talleres, negocios, acopiadores, hogares y, sobre todo, en el cuidado del medio ambiente.”</p>
+          </h2>
+          <p className="text-lg text-gray-400 max-w-3xl mx-auto font-medium">
+            “Nuestro trabajo diario impulsa un impacto positivo en empresas privadas y públicas, talleres, negocios, acopiadores, hogares y, sobre todo, en el cuidado del medio ambiente.”
+          </p>
         </div>
 
         {/* Grid con menor separación */}

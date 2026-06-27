@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
+import useTranslation from '../../hooks/useTranslation';
 
 const FAQ = () => {
   const [openIndex, setOpenIndex] = useState(0);
+  const { t } = useTranslation();
 
   const faqs = [
     {
@@ -45,7 +47,7 @@ const FAQ = () => {
   };
 
   return (
-    <section id="faqs" className="py-20 bg-gradient-to-br from-gray-50 to-white">
+    <section id="faqs" className="py-20 bg-[#000000] border-t border-[#1E5B3A]/20">
       <div className="container mx-auto px-4">
         <motion.div 
           className="text-center mb-16"
@@ -54,12 +56,11 @@ const FAQ = () => {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl font-bold text-[#272724] mb-4">
-            Preguntas Frecuentes
+          <h2 className="text-4xl font-black text-white mb-4">
+            {t("faq", "title")}
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Encuentra respuestas a las preguntas más comunes sobre nuestros 
-            servicios de reciclaje y procesos industriales
+          <p className="text-lg text-gray-400 max-w-3xl mx-auto">
+            {t("faq", "subtitle")}
           </p>
         </motion.div>
 
@@ -74,16 +75,16 @@ const FAQ = () => {
               viewport={{ once: true }}
             >
               <motion.div
-                className="bg-white rounded-2xl shadow-lg overflow-hidden"
+                className="bg-[#121212] rounded-2xl border border-[#1E5B3A]/20 shadow-2xl overflow-hidden hover:border-[#00B04E]/30 transition-all duration-300"
                 whileHover={{ scale: 1.01 }}
                 transition={{ duration: 0.2 }}
               >
                 <motion.button
-                  className="w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-300"
+                  className="w-full px-8 py-6 text-left flex items-center justify-between hover:bg-slate-900/40 transition-colors duration-300"
                   onClick={() => toggleFAQ(index)}
                   whileTap={{ scale: 0.99 }}
                 >
-                  <h3 className="text-lg font-semibold text-[#272724] pr-4">
+                  <h3 className="text-lg font-bold text-white pr-4">
                     {faq.question}
                   </h3>
                   <motion.div
@@ -109,8 +110,8 @@ const FAQ = () => {
                       className="overflow-hidden"
                     >
                       <div className="px-8 pb-6">
-                        <div className="border-t border-gray-200 pt-4">
-                          <p className="text-gray-600 leading-relaxed">
+                        <div className="border-t border-[#1E5B3A]/10 pt-4">
+                          <p className="text-gray-300 leading-relaxed text-sm">
                             {faq.answer}
                           </p>
                         </div>
@@ -130,11 +131,11 @@ const FAQ = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
           viewport={{ once: true }}
         >
-          <p className="text-gray-600 mb-6">
+          <p className="text-gray-400 mb-6 font-semibold">
             ¿No encuentras la respuesta que buscas?
           </p>
           <motion.button 
-            className="bg-[#00B04E] hover:bg-[#86B500] text-white px-8 py-4 rounded-full font-semibold text-lg transition-colors duration-300"
+            className="bg-[#00B04E] hover:bg-[#1E5B3A] text-white px-8 py-4 rounded-full font-extrabold text-lg transition-colors duration-300 shadow-[0_0_20px_rgba(0,176,78,0.4)]"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >

@@ -1,141 +1,75 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Facebook, Instagram, Linkedin, X } from "lucide-react";
-import { FaTiktok, FaWhatsapp } from "react-icons/fa";
-
-const contacts = [
-  { icon: FaWhatsapp, text: "CBBA: 69422892" },
-  { icon: FaWhatsapp, text: "SCZ: 69422891" },
-];
-
-const socialLinks = [
-  { href: "https://www.facebook.com/recumetbolivia", icon: Facebook, label: "Facebook" },
-  { href: "https://www.instagram.com/recumetbolivia", icon: Instagram, label: "Instagram" },
-  { href: "https://www.linkedin.com/company/recumet", icon: Linkedin, label: "LinkedIn" },
-  { href: "https://www.tiktok.com/@recumetbolivia", icon: FaTiktok, label: "TikTok" },
-];
+import React from "react";
+import { motion } from "framer-motion";
+import { Globe, Sun, Moon } from "lucide-react";
+import { FaFire } from "react-icons/fa";
+import useTranslation from "../hooks/useTranslation";
+import { useTheme } from "../i18n/ThemeContext";
 
 const TopBar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const toggleMenu = () => setIsOpen((prev) => !prev);
-  const closeMenu = () => setIsOpen(false);
+  const { t, lang, toggleLanguage } = useTranslation();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <motion.div
-      className="fixed top-0 left-0 w-full z-[9999] bg-[#272724] text-white shadow-lg"
+      className="fixed top-0 left-0 w-full z-[9999] bg-[#000000] text-white border-b border-white/5 py-1.5 sm:py-2"
       initial={{ y: -50, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
     >
-      <div className="container mx-auto px-4 flex justify-between items-center py-2 sm:py-3">
+      <div className="container mx-auto px-4 md:px-12 flex justify-between items-center text-xs md:text-sm font-semibold">
 
-        {/* Contacto visible SOLO en mobile */}
-        <div className="flex md:hidden items-center space-x-2 text-sm">
-          <FaWhatsapp className="w-5 h-5 text-[#00B04E]" />
-          <span>{contacts[0].text}</span>
-        </div>
+        {/* Left: Ver Casos Reales */}
+        <a
+          href="https://www.tiktok.com/@recumetbolivia"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center space-x-1 hover:text-[#DFD600] transition"
+        >
+          <FaFire className="w-4 h-4 text-yellow-400 animate-pulse" />
+          <span className="text-[#cccccc] hover:text-white">{t("topbar", "tiktok")}</span>
+        </a>
 
-        {/* Contactos (desktop) */}
-        <div className="hidden md:flex items-center space-x-6">
-          {contacts.map((c, idx) => (
-            <motion.div
-              key={idx}
-              className="flex items-center space-x-2 cursor-pointer text-sm"
-              whileHover={{ scale: 1.1, color: "#F6AB00" }}
-            >
-              <c.icon className="w-5 h-5 text-[#00B04E]" />
-              <span>{c.text}</span>
-            </motion.div>
-          ))}
-        </div>
+        {/* Right Actions */}
+        <div className="flex items-center space-x-3 md:space-x-5">
 
-        {/* Redes Sociales (desktop) */}
-        <div className="hidden md:flex items-center space-x-4">
-          {socialLinks.map((social, idx) => (
-            <motion.a
-              key={idx}
-              href={social.href}
-              aria-label={social.label}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#00B04E]"
-              whileHover={{ scale: 1.2, color: "#F6AB00" }}
-            >
-              <social.icon className="w-5 h-5 md:w-6 md:h-6" />
-            </motion.a>
-          ))}
-        </div>
-
-        {/* Botón Hamburguesa (mobile) */}
-        <div className="flex md:hidden items-center">
-          <button
-            onClick={toggleMenu}
-            aria-label="Abrir menú"
-            className="p-2 rounded-md hover:bg-[#00B04E]/30 transition"
+          {/* Language Toggle */}
+          <motion.button
+            onClick={toggleLanguage}
+            className="flex items-center space-x-1.5 text-[#cccccc] hover:text-[#00B04E] transition-colors duration-200 border border-white/10 hover:border-[#00B04E]/40 px-2.5 py-1 rounded-full"
+            whileTap={{ scale: 0.93 }}
+            title={lang === "es" ? "Switch to English" : "Cambiar a Español"}
           >
-            {isOpen ? (
-              <X className="w-6 h-6" />
+            <Globe className="w-3.5 h-3.5" />
+            <span className="font-bold tracking-wider text-[11px]">
+              {lang === "es" ? "ES" : "EN"}
+            </span>
+            <span className="text-white/30">|</span>
+            <span className="text-[10px] text-gray-500">
+              {lang === "es" ? "EN" : "ES"}
+            </span>
+          </motion.button>
+
+          {/* Theme Toggle */}
+          <motion.button
+            onClick={toggleTheme}
+            className="flex items-center space-x-1.5 text-[#cccccc] hover:text-[#DFD600] transition-colors duration-200 border border-white/10 hover:border-[#DFD600]/40 px-2.5 py-1 rounded-full"
+            whileTap={{ scale: 0.93 }}
+            title={theme === "dark" ? "Modo Claro" : "Modo Oscuro"}
+          >
+            {theme === "dark" ? (
+              <>
+                <Sun className="w-3.5 h-3.5" />
+                <span className="text-[11px] font-semibold">{t("topbar", "light")}</span>
+              </>
             ) : (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                stroke="white"
-                strokeWidth="2"
-                className="w-6 h-6"
-              >
-                <path d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
+              <>
+                <Moon className="w-3.5 h-3.5" />
+                <span className="text-[11px] font-semibold">{t("topbar", "dark")}</span>
+              </>
             )}
-          </button>
+          </motion.button>
         </div>
       </div>
-
-      {/* Menú desplegable Mobile */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            className="md:hidden bg-[#272724]/95 p-5 space-y-4"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3 }}
-          >
-            {/* Contactos */}
-            <div className="flex flex-col items-center space-y-3">
-              {contacts.map((c, idx) => (
-                <motion.div
-                  key={idx}
-                  onClick={closeMenu}
-                  className="flex items-center space-x-2 cursor-pointer"
-                  whileHover={{ scale: 1.1, color: "#F6AB00" }}
-                >
-                  <c.icon className="w-5 h-5 text-[#00B04E]" />
-                  <span className="text-white text-sm">{c.text}</span>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Redes Sociales */}
-            <div className="flex justify-center items-center space-x-4">
-              {socialLinks.map((social, idx) => (
-                <motion.a
-                  key={idx}
-                  href={social.href}
-                  onClick={closeMenu}
-                  aria-label={social.label}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#00B04E]"
-                  whileHover={{ scale: 1.2, color: "#F6AB00" }}
-                >
-                  <social.icon className="w-6 h-6" />
-                </motion.a>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </motion.div>
   );
 };

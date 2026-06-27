@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
 //Este proyecto está desarrollado con React + Vite
+import { LanguageProvider } from "./i18n/LanguageContext";
+import { ThemeProvider } from "./i18n/ThemeContext";
 
 // Componentes
 import TopBar from "./components/TopBar";
@@ -30,6 +32,7 @@ const App = () => {
         "nosotros",
         "servicios",
         "productos",
+        "galeria",
         "contacto",
         "blog",
         "faqs",
@@ -66,44 +69,50 @@ const App = () => {
   };
 
   return (
-    <div className="min-h-screen">
-      <TopBar />
-      <Navigation
-        activeSection={activeSection}
-        onSectionChange={handleSectionChange}
-      />
+    <ThemeProvider>
+      <LanguageProvider>
+      <div className="min-h-screen">
+        <TopBar />
+        <Navigation
+          activeSection={activeSection}
+          onSectionChange={handleSectionChange}
+        />
 
-      <main>
-        <section id="inicio">
-          <Hero />
-          <ServicesGridSection />
-        </section>
-        <section id="nosotros">
-          <ImpactSection />
-          <ImpactCircleSection />
-          <About />
-        </section>
-        <section id="servicios">
-          <Services />
-          <GallerySection />
-        </section>
-        <section id="productos">
-          <Products />
-        </section>
-        <section id="blog">
-          <BlogContainer />
-        </section>
-        <section id="contacto">
-          <Contact />
-        </section>
-        <section id="faqs">
-          <FAQ />
-        </section>
-      </main>
+        <main>
+          <section id="inicio">
+            <Hero />
+            <ServicesGridSection />
+          </section>
+          <section id="nosotros">
+            <ImpactSection />
+            <ImpactCircleSection />
+            <About />
+          </section>
+          <section id="servicios">
+            <Services />
+          </section>
+          <section id="productos">
+            <Products />
+          </section>
+          <section id="galeria">
+            <GallerySection />
+          </section>
+          <section id="blog">
+            <BlogContainer />
+          </section>
+          <section id="contacto">
+            <Contact />
+          </section>
+          <section id="faqs">
+            <FAQ />
+          </section>
+        </main>
 
-      <Footer />
-      <ChatAssistant />
-    </div>
+        <Footer />
+        <ChatAssistant />
+      </div>
+      </LanguageProvider>
+    </ThemeProvider>
   );
 };
 

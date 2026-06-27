@@ -31,7 +31,7 @@ const ImageCarousel = () => {
   ];
 
   return (
-    <section className="relative bg-gradient-to-r from-[#F6AB00]/20 via-[#FFFFFF] to-[#00B04E]/20 py-16">
+    <section className="relative bg-[#000000] py-16 border-t border-[#1E5B3A]/20">
       <div className="container mx-auto px-4">
         <motion.div 
           className="text-center mb-12"
@@ -40,10 +40,10 @@ const ImageCarousel = () => {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl font-bold text-[#272724] mb-4">
+          <h2 className="text-4xl font-bold text-white mb-4">
             Nuestro Proceso de Reciclaje
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
             Descubre cómo transformamos los desechos metálicos en recursos valiosos
           </p>
         </motion.div>
@@ -85,13 +85,13 @@ const ImageCarousel = () => {
                   whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <div className="relative overflow-hidden rounded-2xl shadow-lg">
+                  <div className="relative overflow-hidden rounded-2xl shadow-lg border border-[#1E5B3A]/10">
                     <img 
                       src={image.url} 
                       alt={image.title}
                       className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#272724]/80 via-transparent to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/90 via-transparent to-transparent"></div>
                     <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
                       <h3 className="text-xl font-bold mb-2">{image.title}</h3>
                       <p className="text-sm opacity-90">{image.description}</p>

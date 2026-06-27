@@ -85,7 +85,7 @@ pnpm install
 yarn install
 
 # 3. Iniciar el servidor de desarrollo
-npm run dev
+npm run start
 
 # 4. Acceder en el navegador
 http://localhost:3000

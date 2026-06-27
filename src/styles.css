@@ -1,3 +1,161 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+  .font-signature {
+    font-family: 'Black Signature', 'Satisfy', 'Caveat', cursive;
+  }
+  
+  .font-cursive {
+    font-family: 'Satisfy', 'Caveat', cursive;
+  }
+  
+  .glow-green {
+    box-shadow: 0 0 15px rgba(0, 176, 78, 0.4);
+  }
+  
+  .glow-green-hover:hover {
+    box-shadow: 0 0 25px rgba(0, 176, 78, 0.7);
+  }
+
+  .glow-yellow-hover:hover {
+    box-shadow: 0 0 25px rgba(223, 214, 0, 0.7);
+  }
+}
+
+/* Custom transitions and scrollbar */
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00B04E;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1E5B3A;
+}
+
+/* =============================================
+   LIGHT MODE OVERRIDES
+   Activated by adding .light-mode to <html>
+   ============================================= */
+
+/* Base surfaces */
+html.light-mode body {
+  background-color: #f4f7f4 !important;
+  color: #111827 !important;
+}
+
+/* Sections with bg-[#000000] */
+html.light-mode section,
+html.light-mode footer {
+  background-color: #ffffff !important;
+  border-color: #d1e9d9 !important;
+}
+
+/* Cards / containers with bg-[#121212] */
+html.light-mode .bg-\[\#121212\],
+html.light-mode .bg-\[\#121212\]\/90 {
+  background-color: #f0f7f3 !important;
+  border-color: #b6d9c4 !important;
+}
+
+/* Fixed nav & topbar */
+html.light-mode nav,
+html.light-mode .fixed.bg-\[\#000000\] {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-bottom-color: #d1e9d9 !important;
+}
+
+/* TopBar */
+html.light-mode .fixed.top-0 {
+  background-color: #e8f5ee !important;
+  border-bottom-color: #b6d9c4 !important;
+}
+
+/* White text → dark text */
+html.light-mode .text-white {
+  color: #111827 !important;
+}
+html.light-mode .text-gray-300,
+html.light-mode .text-gray-400,
+html.light-mode .text-\[\#cccccc\],
+html.light-mode .text-gray-500,
+html.light-mode .text-\[\#dddddd\] {
+  color: #374151 !important;
+}
+
+/* Keep green accent text */
+html.light-mode .text-\[\#00B04E\] {
+  color: #00843a !important;
+}
+
+/* Keep yellow accent text */
+html.light-mode .text-\[\#DFD600\] {
+  color: #b59f00 !important;
+}
+
+/* Borders */
+html.light-mode .border-white\/10,
+html.light-mode .border-white\/5 {
+  border-color: #d1e9d9 !important;
+}
+
+/* Hero overlay - lighter in light mode */
+html.light-mode .bg-\[\#011a0e\]\/45 {
+  background-color: rgba(1, 26, 14, 0.2) !important;
+}
+
+/* Inputs in contact form */
+html.light-mode input,
+html.light-mode textarea,
+html.light-mode select {
+  background-color: #ffffff !important;
+  border-color: #b6d9c4 !important;
+  color: #111827 !important;
+}
+html.light-mode input::placeholder,
+html.light-mode textarea::placeholder {
+  color: #9ca3af !important;
+}
+
+/* Scrollbar light */
+html.light-mode ::-webkit-scrollbar-track {
+  background: #e8f5ee;
+}
+html.light-mode ::-webkit-scrollbar-thumb {
+  background: #00B04E;
+}
+
+/* Mobile menu */
+html.light-mode .bg-black\/95 {
+  background-color: rgba(240, 247, 243, 0.97) !important;
+}
+
+/* Timeline node */
+html.light-mode .bg-slate-950 {
+  background-color: #f0f7f3 !important;
+}
+
+/* FAQ & service cards bg-black/40 */
+html.light-mode .bg-black\/40 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-color: #b6d9c4 !important;
+}
+
+/* Smooth color transition */
+html,
+html * {
+  transition: background-color 0.25s ease, color 0.2s ease, border-color 0.25s ease;
+}

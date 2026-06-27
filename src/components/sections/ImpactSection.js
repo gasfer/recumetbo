@@ -54,60 +54,57 @@ const ImpactSection = () => {
   }, []);
 
   return (
-    <section className="relative bg-gradient-to-r from-[#F6AB00]/20 via-[#FFFFFF] to-[#00B04E]/20 py-16">
+    <section className="relative bg-[#000000] py-20 border-t border-[#1E5B3A]/20">
       <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         {/* Columna 1: Gerente */}
-  <motion.div
-    className="flex flex-col items-center text-center bg-white rounded-2xl shadow-2xl p-8 max-w-2xl mx-auto"
-    initial={{ opacity: 0, y: 40 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.8 }}
-    viewport={{ once: true }}
-  >
-    {/* Foto con animación hover */}
-    <motion.div
-      className="w-64 h-64 rounded-full overflow-hidden shadow-xl border-4 border-[#00B04E] mb-6"
-      whileHover={{ scale: 1.05 }}
-      transition={{ type: "spring", stiffness: 200 }}
-    >
-      <img
-        src={managerPhoto}
-        alt="Daniel Mercado F."
-        className="w-full h-full object-cover"
-      />
-    </motion.div>
+        <motion.div
+          className="flex flex-col items-center text-center bg-[#121212] rounded-2xl border border-[#1E5B3A]/20 shadow-2xl p-8 max-w-2xl mx-auto"
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+        >
+          {/* Foto con animación hover */}
+          <motion.div
+            className="w-64 h-64 rounded-full overflow-hidden shadow-xl border-4 border-[#00B04E] mb-6"
+            whileHover={{ scale: 1.05 }}
+            transition={{ type: "spring", stiffness: 200 }}
+          >
+            <img
+              src={managerPhoto}
+              alt="Daniel Mercado F."
+              className="w-full h-full object-cover"
+            />
+          </motion.div>
 
-    {/* Nombre y cargo */}
-    <h3 className="text-3xl font-bold text-[#272724] mb-1">
-      Daniel Mercado F.
-    </h3>
-    <p className="text-xl text-[#86B500] font-semibold mb-6">
-      Gerente General
-    </p>
+          {/* Nombre y cargo */}
+          <h3 className="text-3xl font-bold text-white mb-1">
+            Daniel Mercado F.
+          </h3>
+          <p className="text-xl text-[#00B04E] font-bold mb-6">
+            Gerente General
+          </p>
 
-    {/* Mensaje */}
-    <motion.blockquote
-      className="relative text-[#272724] text-lg italic leading-relaxed max-w-xl text-justify px-6"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: 0.2 }}
-    >
-      <span className="absolute -left-10 -top-10 text-[#F6AB00] text-8xl font-serif drop-shadow-md opacity-40 select-none">
-        “
-      </span>
-      En Recumet, cada día trabajamos con compromiso y pasión para generar un
-      impacto positivo a través del reciclaje. Nuestro esfuerzo no solo
-      beneficia a nuestros clientes y colaboradores, sino también a la
-      comunidad, que es parte esencial de nuestra industria y de este camino
-      hacia un futuro más sostenible.
-      <span className="absolute -right-10 -bottom-10 text-[#F6AB00] text-8xl font-serif drop-shadow-md opacity-40 select-none">
-        ”
-      </span>
-    </motion.blockquote>
-  </motion.div>
-
-
-
+          {/* Mensaje */}
+          <motion.blockquote
+            className="relative text-gray-300 text-lg italic leading-relaxed max-w-xl text-justify px-6"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            <span className="absolute -left-10 -top-10 text-[#00B04E]/20 text-8xl font-serif select-none">
+              “
+            </span>
+            En Recumet, cada día trabajamos con compromiso y pasión para generar un
+            impacto positivo a través del reciclaje. Nuestro esfuerzo no solo
+            beneficia a nuestros clientes y colaboradores, sino también a la
+            comunidad, que es parte esencial de nuestra industria y de este camino
+            hacia un futuro más sostenible.
+            <span className="absolute -right-10 -bottom-10 text-[#00B04E]/20 text-8xl font-serif select-none">
+              ”
+            </span>
+          </motion.blockquote>
+        </motion.div>
 
         {/* Columna 2: Estadísticas */}
         <motion.div
@@ -120,16 +117,16 @@ const ImpactSection = () => {
           {statistics.map((stat, index) => (
             <motion.div
               key={stat.key}
-              className="flex items-center gap-4 bg-white rounded-2xl shadow-2xl p-6 border-l-4 border-[#00B04E] hover:shadow-3xl transition-shadow duration-500"
-              whileHover={{ scale: 1.05 }}
+              className="flex items-center gap-4 bg-[#121212] rounded-2xl border border-[#1E5B3A]/20 border-l-4 border-l-[#00B04E] p-6 hover:border-[#00B04E]/30 hover:shadow-[0_0_15px_rgba(0,176,78,0.15)] transition-all duration-300"
+              whileHover={{ scale: 1.03 }}
             >
-              <div>{stat.icon}</div>
+              <div className="p-3 bg-white/5 rounded-xl">{stat.icon}</div>
               <div>
-                <p className="text-4xl font-bold text-[#272724] mb-1">
+                <p className="text-4xl font-black text-white mb-1">
                   {counters[index].toLocaleString()}{" "}
-                  <span className="text-[#86B500]">{stat.unit}</span>
+                  <span className="text-[#00B04E] font-bold">{stat.unit}</span>
                 </p>
-                <p className="text-[#272724] text-lg">{stat.label}</p>
+                <p className="text-gray-400 text-lg font-medium">{stat.label}</p>
               </div>
             </motion.div>
           ))}

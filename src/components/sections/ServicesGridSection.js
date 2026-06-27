@@ -26,220 +26,35 @@ import {
   FaHandshake
 } from "react-icons/fa";
 
-const services = [
-  {
-    key: "empresas",
-    title: "Empresas Privadas, Públicas y ONGs",
-    description: "Soluciones integrales para la gestión de residuos industriales con responsabilidad ambiental.",
-    icon: <FaBuilding size={40} className="text-[#00B04E]" />,
-    slides: [
-      {
-        id: 1,
-        title: "Gestión Integral de Residuos industriales,Residuos Eléctricos y Electrónicos (RAEE)",
-        icon: <FaRecycle size={40} className="text-[#00B04E]" />,
-        content: [
-          "Personal y maquinaria eficiente: equipos adecuados y personal altamente capacitado.",
-          "Asignación del camión y maquinaria adecuada (estibadores, garra hidráulica o montacargas) según volumen y programación.",
-          "Servicio de recojo directo en la ubicación de la empresa o institución",
-          "Toda la logística corre por nuestra cuenta, sin costo adicional"
-        ]
-      },
-      {
-        id: 2,
-        title: "Reportes Personalizados",
-        icon: <FaFileAlt size={24} className="text-[#00B04E]" />,
-        content: [
-          "Peso justo con balanzas industriales certificadas por el ministerio de desarrollo productivo y economia plural, garantizando transparencia en cada operación.",
-          "Informe de trazabilidad: documentación completa del proceso de transformación de residuos en nueva materia prima.",
-          "Seguimiento de indicadores ambientales"
-        ]
-      },
-      {
-        id: 3,
-        title: "Cumplimiento Normativo",
-        icon: <FaShieldAlt size={24} className="text-[#00B04E]" />,
-        content: [
-          "Certificación disposición final y destrucción segura de equipos.",
-          "Garantía de disposición final responsable que protege la imagen y el cumplimiento legal de la organización.",
-          "Asesoría legal especializada,Evitamos multas ambientales e innecesarias derivadas de la mala disposición de residuos."
-        ]
-      },
-      {
-        id: 4,
-        title: "Sostenibilidad Ambiental",
-        icon: <FaSeedling size={24} className="text-[#00B04E]" />,
-        content: [
-          "Liberación de espacios de almacenamiento, reduciendo costos internos.",
-          "Economía circular implementada: Contribución a una economía circular con condiciones de mercado competitivas y favorables.",
-          "Impacto ambiental positivo medible. Conversión de residuos en recursos aprovechables mediante nuestra red de aliados."
-        ]
-      }
-    ],
-    finalMessage: "“Transformamos sus residuos en oportunidades ambientales, generando valor económico, social y sostenible para empresas privadas, públicas y ONGs.”",
-    ctaText: "LLamanos ahora !!!  "
-  },
-{
-  key: "pymes",
-  title: "Pymes, Talleres y Hogares",
-  description: "Soluciones prácticas y accesibles para la recolección y gestión de residuos, adaptadas a pequeños negocios, talleres y familias.",
-  icon: <FaHome size={40} className="text-[#F6AB00]" />,
-  slides: [
-    {
-      id: 1,
-      title: "Recojo en Ubicación",
-      icon: <FaTruck size={24} className="text-[#F6AB00]" />,
-      content: [
-        "Servicio directo en el lugar de origen",
-        "Flexibilidad según la cantidad de residuos",
-        "Comodidad y rapidez en la atención"
-      ]
-    },
-    {
-      id: 2,
-      title: "Peso Justo",
-      icon: <FaBalanceScale size={24} className="text-[#F6AB00]" />,
-      content: [
-        "Balanzas industriales certificadas",
-        "Medición precisa y transparente",
-        "Garantía de confianza en cada operación"
-      ]
-    },
-    {
-      id: 3,
-      title: "Precio Competitivo",
-      icon: <FaTags size={24} className="text-[#F6AB00]" />,
-      content: [
-        "Condiciones favorables para PYMES y hogares",
-        "Reducción de costos de almacenaje",
-        "Tarifas justas según el volumen recolectado"
-      ]
-    },
-    {
-      id: 4,
-      title: "Personal y Maquinaria Eficiente",
-      icon: <FaUserCog size={24} className="text-[#F6AB00]" />,
-      content: [
-        "Personal capacitado y confiable",
-        "Tecnología y equipos modernos",
-        "Disponibilidad de maquinaria para cargas pesadas"
-      ]
-    }
-  ],
-  finalMessage: "Hacemos fácil y accesible la gestión de residuos para PYMES, talleres y hogares, cuidando el ambiente y su economía.",
-  ctaText: "Cotiza ahora mismo !!!"
-},
+import { servicesData } from "../../data/servicesData.js";
 
-  {
-    key: "acopiadores",
-    title: "Acopiadores Mayoristas y Minoristas",
-    description: "Compra de chatarra por mayor y menor, con precios competitivos y logística confiable.",
-    icon: <FaIndustry size={40} className="text-[#00B04E]" />,
-    slides: [
-      {
-        id: 1,
-        title: "Precios Competitivos",
-        icon: <FaDollarSign size={24} className="text-[#00B04E]" />,
-        content: [
-          "Precios competitivos por volumen",
-          "Cotizaciones actualizadas diariamente",
-          "Bonificaciones por volumen constante"
-        ]
-      },
-      {
-        id: 2,
-        title: "Compra Inmediata",
-        icon: <FaCheckCircle size={24} className="text-[#00B04E]" />,
-        content: [
-          "Compra inmediata sin esperas",
-          "Pagos seguros y puntuales",
-          "Transferencias bancarias o efectivo"
-        ]
-      },
-      {
-        id: 3,
-        title: "Logística Integral",
-        icon: <FaTruck size={24} className="text-[#00B04E]" />,
-        content: [
-          "Recolección desde almacenes o depósitos",
-          "Flota propia de transporte",
-          "Servicio de carga y descarga incluido"
-        ]
-      },
-      {
-        id: 4,
-        title: "Proceso Transparente",
-        icon: <FaBalanceScale size={24} className="text-[#00B04E]" />,
-        content: [
-          "Clasificación y pesaje transparente",
-          "Básculas certificadas y precisas",
-          "Recibos detallados por categoría"
-        ]
-      }
-    ],
-    finalMessage: "Su mejor socio comercial para la venta de materiales reciclables",
-    ctaText: "Coordine la venta de su material"
-  },
-  {
-    key: "exportacion",
-    title: "Exportación y Comercio Internacional",
-    description: "Clasificación y comercialización de metales bajo normas internacionales (ReMA).",
-    icon: <FaGlobe size={40} className="text-[#272724]" />,
-    slides: [
-      {
-        id: 1,
-        title: "Volúmenes Consistentes",
-        icon: <FaCheckCircle size={24} className="text-[#272724]" />,
-        content: [
-          "300 TM mensuales de chatarra ferrosa",
-          "80 TM mensuales de no ferrosos (UBC, aluminio, cobre, bronce, inox)",
-          "Capacidad de crecimiento según condiciones"
-        ]
-      },
-      {
-        id: 2,
-        title: "Calidad Estandarizada",
-        icon: <FaCog size={24} className="text-[#272724]" />,
-        content: [
-          "Material bajo ReMA's Specifications",
-          "Entregas limpias, listas para uso industrial",
-          "Certificaciones internacionales de calidad"
-        ]
-      },
-      {
-        id: 3,
-        title: "Relación Precio-Volumen",
-        icon: <FaDollarSign size={24} className="text-[#272724]" />,
-        content: [
-          "Precios según mercado internacional",
-          "Mayor volumen con mejores condiciones",
-          "Garantía de suministro estable"
-        ]
-      },
-      {
-        id: 4,
-        title: "Logística Internacional",
-        icon: <FaTruck size={24} className="text-[#272724]" />,
-        content: [
-          "Puertos de Arica, Iquique y Antofagasta",
-          "Documentación y aduanas ágiles",
-          "Despachos puntuales y seguros"
-        ]
-      },
-      {
-        id: 5,
-        title: "Confianza y Trayectoria",
-        icon: <FaHandshake size={24} className="text-[#272724]" />,
-        content: [
-          "+22 años de experiencia comprobada",
-          "Comunicación directa y transparente",
-          "Relaciones comerciales duraderas"
-        ]
-      }
-    ],
-    finalMessage: "Recumet Bolivia SRL asegura volumen, calidad y continuidad",
-    ctaText: "Coordine su próximo embarque"
-  },
-];
+// Helper para mapear nombres de iconos a componentes JSX (SRP)
+const getIcon = (name, serviceKey) => {
+  const colorClass = serviceKey === "pymes" ? "text-[#F6AB00]" : (serviceKey === "exportacion" ? "text-slate-400" : "text-[#00E676]");
+  const mainColorClass = serviceKey === "pymes" ? "text-[#F6AB00]" : (serviceKey === "exportacion" ? "text-white" : "text-[#00E676]");
+  switch (name) {
+    case "building": return <FaBuilding size={40} className={mainColorClass} />;
+    case "home": return <FaHome size={40} className={mainColorClass} />;
+    case "industry": return <FaIndustry size={40} className={mainColorClass} />;
+    case "globe": return <FaGlobe size={40} className={mainColorClass} />;
+    
+    case "recycle": return <FaRecycle size={24} className={colorClass} />;
+    case "file": return <FaFileAlt size={24} className={colorClass} />;
+    case "shield": return <FaShieldAlt size={24} className={colorClass} />;
+    case "seedling": return <FaSeedling size={24} className={colorClass} />;
+    
+    case "truck": return <FaTruck size={24} className={colorClass} />;
+    case "balance": return <FaBalanceScale size={24} className={colorClass} />;
+    case "tags": return <FaTags size={24} className={colorClass} />;
+    case "userCog": return <FaUserCog size={24} className={colorClass} />;
+    
+    case "dollar": return <FaDollarSign size={24} className={colorClass} />;
+    case "check": return <FaCheckCircle size={24} className={colorClass} />;
+    case "cog": return <FaCog size={24} className={colorClass} />;
+    case "handshake": return <FaHandshake size={24} className={colorClass} />;
+    default: return null;
+  }
+};
 
 const ServicesGridSection = () => {
   const [selected, setSelected] = useState(null);
@@ -279,20 +94,20 @@ const ServicesGridSection = () => {
   // Get primary color
   const getPrimaryColor = (serviceKey) => {
     switch (serviceKey) {
-      case "empresas": return "#00B04E";
+      case "empresas": return "#00E676";
       case "pymes": return "#F6AB00";
-      case "acopiadores": return "#00B04E";
-      case "exportacion": return "#272724";
-      default: return "#00B04E";
+      case "acopiadores": return "#00E676";
+      case "exportacion": return "#94A3B8";
+      default: return "#00E676";
     }
   };
 
   return (
-          <section className="relative bg-gradient-to-r from-[#F6AB00]/20 via-[#FFFFFF] to-[#00B04E]/20 py-16">
+    <section className="relative bg-gradient-to-b from-[#010905] via-[#050505] to-[#020d06] py-20 border-t border-white/5">
       {/* Fondo decorativo */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-[#00B04E]/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-[#F6AB00]/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-[#00B04E]/5 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-[#DFD600]/5 rounded-full blur-3xl animate-pulse"></div>
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -306,7 +121,7 @@ const ServicesGridSection = () => {
         >
           <FaRecycle size={60} className="text-[#00B04E] mx-auto mb-5 drop-shadow-lg" />
           <motion.h2 
-            className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#272724] mb-3 sm:mb-4 tracking-tight"
+            className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-3 sm:mb-4 tracking-tight"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
@@ -314,7 +129,7 @@ const ServicesGridSection = () => {
             Nuestros Servicios de Reciclaje y Gestión de Metales
           </motion.h2>
           <motion.p 
-            className="text-base sm:text-lg text-[#272724]/80 max-w-4xl mx-auto leading-relaxed font-medium"
+            className="text-base sm:text-lg text-gray-400 max-w-4xl mx-auto leading-relaxed font-medium"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
@@ -348,22 +163,22 @@ const ServicesGridSection = () => {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8"
             >
-              {services.map((item, index) => (
+              {servicesData.map((item, index) => (
                 <motion.div
                   key={item.key}
-                  className="relative group bg-white rounded-2xl shadow-lg hover:shadow-xl p-6 sm:p-8 border border-gray-100 flex flex-col items-center text-center transition-all duration-300 ease-in-out"
+                  className="relative group bg-[#121212] rounded-2xl p-6 sm:p-8 border border-[#1E5B3A]/20 hover:border-[#00B04E]/30 flex flex-col items-center text-center transition-all duration-300 ease-in-out"
                   initial={{ opacity: 0, y: 50, scale: 0.95 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{ duration: 0.5, delay: index * 0.1, type: "spring", bounce: 0.3 }}
-                  whileHover={{ y: -5, scale: 1.02, boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)" }}
+                  whileHover={{ y: -5, scale: 1.02 }}
                   viewport={{ once: true }}
                 >
-                  <div className="mb-4 sm:mb-6">{item.icon}</div>
-                  <h3 className="text-lg sm:text-xl font-bold text-[#272724] mb-2 sm:mb-3">{item.title}</h3>
-                  <p className="text-[#272724]/70 text-sm sm:text-base line-clamp-3 mb-4 sm:mb-6">{item.description}</p>
+                  <div className="mb-4 sm:mb-6">{getIcon(item.iconName, item.key)}</div>
+                  <h3 className="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3">{item.title}</h3>
+                  <p className="text-gray-400 text-sm sm:text-base line-clamp-3 mb-4 sm:mb-6">{item.description}</p>
                   <motion.button
                     onClick={() => handleModalOpen(item)}
-                    className="relative overflow-hidden bg-[#00B04E] text-white px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl font-bold text-sm sm:text-base shadow-md hover:bg-[#86B500] transition-all duration-300"
+                    className="relative overflow-hidden bg-[#00B04E] hover:bg-[#1E5B3A] text-white px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl font-extrabold text-sm sm:text-base shadow-md transition-all duration-300"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >
@@ -380,7 +195,7 @@ const ServicesGridSection = () => {
       <AnimatePresence>
         {selected && (
           <motion.div
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4 sm:p-6"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 sm:p-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -388,7 +203,7 @@ const ServicesGridSection = () => {
             onClick={() => setSelected(null)}
           >
             <motion.div
-              className="bg-white rounded-2xl shadow-2xl w-full max-w-md md:max-w-xl lg:max-w-3xl relative flex flex-col max-h-[90vh] overflow-hidden border border-gray-200" // Ajustes para responsive
+              className="bg-[#121212] rounded-2xl shadow-2xl w-full max-w-md md:max-w-xl lg:max-w-3xl relative flex flex-col max-h-[90vh] overflow-hidden border border-white/10" 
               initial={{ scale: 0.8, opacity: 0, y: 50 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.8, opacity: 0, y: 50 }}
@@ -397,20 +212,20 @@ const ServicesGridSection = () => {
               style={{ borderTop: `8px solid ${getPrimaryColor(selected.key)}` }}
             >
               {/* Header */}
-              <div className={`text-white p-6 sm:p-8 relative flex-shrink-0`} style={{ backgroundColor: getPrimaryColor(selected.key) }}>
+              <div className="text-white p-6 sm:p-8 relative flex-shrink-0" style={{ backgroundColor: `${getPrimaryColor(selected.key)}22` }}>
                 <motion.button
                   onClick={() => setSelected(null)}
                   whileHover={{ scale: 1.2, rotate: 90 }}
                   whileTap={{ scale: 0.9 }}
-                  className="absolute top-4 right-4 bg-white/20 hover:bg-white/30 rounded-full p-2 sm:p-3 transition-all duration-200"
+                  className="absolute top-4 right-4 bg-white/10 hover:bg-white/20 rounded-full p-2 sm:p-3 transition-all duration-200"
                 >
                   <FaTimes size={18} className="text-white" />
                 </motion.button>
                 <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 mb-4 sm:mb-6">
-                  {selected.icon}
+                  <div className="p-3 bg-white/5 rounded-xl">{getIcon(selected.iconName, selected.key)}</div>
                   <div className="text-center sm:text-left">
-                    <h2 className="text-2xl sm:text-3xl font-black mb-1">{selected.title}</h2>
-                    <p className="text-white/90 text-sm sm:text-base font-medium">{selected.description}</p>
+                    <h2 className="text-2xl sm:text-3xl font-black mb-1 text-white">{selected.title}</h2>
+                    <p className="text-gray-300 text-sm sm:text-base font-medium">{selected.description}</p>
                   </div>
                 </div>
 
@@ -420,7 +235,7 @@ const ServicesGridSection = () => {
                     <motion.button
                       key={idx}
                       onClick={() => goToSlide(idx)}
-                      className={`h-2 rounded-full transition-all duration-300 ${currentSlide === idx ? "w-6 bg-white" : "w-2 bg-white/50"}`}
+                      className={`h-2 rounded-full transition-all duration-300 ${currentSlide === idx ? "w-6 bg-[#00B04E]" : "w-2 bg-white/30"}`}
                       whileHover={{ scale: 1.2 }}
                       animate={{ opacity: currentSlide === idx ? 1 : 0.6 }}
                     />
@@ -429,7 +244,7 @@ const ServicesGridSection = () => {
               </div>
 
               {/* Contenido */}
-              <div className="relative p-6 sm:p-8 flex-grow overflow-y-auto"> {/* Scroll interno */}
+              <div className="relative p-6 sm:p-8 flex-grow overflow-y-auto bg-slate-950"> 
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentSlide}
@@ -440,8 +255,8 @@ const ServicesGridSection = () => {
                     className="text-center"
                   >
                     <div className="flex justify-center mb-4">
-                      <h3 className="text-xl sm:text-2xl font-bold text-[#272724] mb-4 flex items-center justify-center gap-2">
-                        {selected.slides[currentSlide].icon}
+                      <h3 className="text-xl sm:text-2xl font-bold text-white mb-4 flex items-center justify-center gap-2">
+                        {getIcon(selected.slides[currentSlide].iconName, selected.key)}
                         {selected.slides[currentSlide].title}
                       </h3>
                     </div>
@@ -449,13 +264,13 @@ const ServicesGridSection = () => {
                       {selected.slides[currentSlide].content.map((point, i) => (
                         <motion.li
                           key={i}
-                          className="flex items-center gap-3 bg-gray-50 p-3 rounded-lg shadow-sm border border-gray-100 text-left text-sm sm:text-base"
+                          className="flex items-center gap-3 bg-slate-900/60 p-3 rounded-lg border border-white/5 text-left text-sm sm:text-base"
                           initial={{ opacity: 0, x: -20 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: i * 0.1 }}
                         >
                           <span className="text-[#00B04E]"><FaCheckCircle size={24} /></span>
-                          <span className="text-[#272724]/90">{point}</span>
+                          <span className="text-gray-300">{point}</span>
                         </motion.li>
                       ))}
                     </ul>
@@ -465,7 +280,7 @@ const ServicesGridSection = () => {
                 {/* Botones de navegación */}
                 <motion.button
                   onClick={prevSlide}
-                  className="absolute left-2 sm:left-4 top-1/2 transform -translate-y-1/2 bg-[#00B04E] hover:bg-[#86B500] text-white rounded-full p-2 sm:p-3 shadow-md transition-all duration-200"
+                  className="absolute left-2 sm:left-4 top-1/2 transform -translate-y-1/2 bg-slate-800 hover:bg-slate-700 text-white rounded-full p-2 sm:p-3 shadow-md transition-all duration-200"
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                 >
@@ -473,7 +288,7 @@ const ServicesGridSection = () => {
                 </motion.button>
                 <motion.button
                   onClick={nextSlide}
-                  className="absolute right-2 sm:right-4 top-1/2 transform -translate-y-1/2 bg-[#F6AB00] hover:bg-[#FFA500] text-white rounded-full p-2 sm:p-3 shadow-md transition-all duration-200"
+                  className="absolute right-2 sm:right-4 top-1/2 transform -translate-y-1/2 bg-slate-800 hover:bg-slate-700 text-white rounded-full p-2 sm:p-3 shadow-md transition-all duration-200"
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                 >
@@ -482,14 +297,14 @@ const ServicesGridSection = () => {
               </div>
 
               {/* Footer */}
-              <div className="bg-gray-100 border-t border-gray-200 px-6 py-4 sm:px-8 sm:py-6 flex flex-col sm:flex-row justify-between items-center gap-4 flex-shrink-0">
-                <p className="text-sm sm:text-base font-medium text-[#272724] text-center sm:text-left">{selected.finalMessage}</p>
+              <div className="bg-slate-900 border-t border-white/5 px-6 py-4 sm:px-8 sm:py-6 flex flex-col sm:flex-row justify-between items-center gap-4 flex-shrink-0">
+                <p className="text-sm sm:text-base font-semibold text-gray-300 text-center sm:text-left">{selected.finalMessage}</p>
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="flex items-center gap-2 bg-[#00B04E] text-white px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl font-bold text-sm sm:text-base shadow-md hover:bg-[#86B500] transition-all duration-300"
+                  className="flex items-center gap-2 bg-[#00B04E] text-white px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl font-black text-sm sm:text-base shadow-md hover:bg-[#1E5B3A] transition-all duration-300"
                 >
-                  <FaRocket size={34} className="text-white" />
+                  <FaRocket size={20} className="text-white" />
                   {selected.ctaText}
                 </motion.button>
               </div>

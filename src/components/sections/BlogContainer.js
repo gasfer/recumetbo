@@ -2,65 +2,27 @@ import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 import BlogFilters from "../../utils/BlogFilters";
-import { newsData } from "../../data/newsData";
 import BlogCard from "./BlogCard"; // ajusta la ruta
 import { imagesByFolder } from "../../utils/imagesByFolder.js"; // import actualizado
+import useNews from "../../hooks/useNews.js";
 
 const BlogContainer = () => {
-  const [filters, setFilters] = useState({
-    searchTerm: "",
-    startDate: null,
-    endDate: null,
-    categories: { type: [], source: [] },
-    years: [],
-  });
-
-  // 🔍 Filtrado de noticias
-  const filteredNews = newsData.filter((news) => {
-    const matchesSearch =
-      filters.searchTerm === "" ||
-      news.title.toLowerCase().includes(filters.searchTerm.toLowerCase()) ||
-      news.description.toLowerCase().includes(filters.searchTerm.toLowerCase());
-
-    const matchesDate =
-      (!filters.startDate || news.date >= filters.startDate) &&
-      (!filters.endDate || news.date <= filters.endDate);
-
-    const matchesCategories =
-      (filters.categories.type.length === 0 ||
-        filters.categories.type.includes(news.type)) &&
-      (filters.categories.source.length === 0 ||
-        filters.categories.source.includes(news.source));
-
-    const matchesYears =
-      filters.years.length === 0 || filters.years.includes(news.date.getFullYear());
-
-    return matchesSearch && matchesDate && matchesCategories && matchesYears;
-  });
-
-  const handleFilterChange = (field, value) => {
-    setFilters((prev) => ({ ...prev, [field]: value }));
-  };
-
-  const clearFilters = () => {
-    setFilters({
-      searchTerm: "",
-      startDate: null,
-      endDate: null,
-      categories: { type: [], source: [] },
-      years: [],
-    });
-  };
+  const {
+    filters,
+    filteredNews,
+    handleFilterChange,
+    clearFilters
+  } = useNews();
 
   return (
-    <section className="relative bg-gradient-to-r from-[#F6AB00]/20 via-[#FFFFFF] to-[#00B04E]/20 py-16">
+    <section className="relative bg-[#000000] py-20 border-t border-[#1E5B3A]/20">
       {/* Encabezado */}
-      <div className="bg-[#F6AB00] text-white py-12">
+      <div className="py-12">
         <div className="max-w-7xl mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
+          <h2 className="text-3xl md:text-4xl font-black text-white tracking-wide">
             Noticias y Actualidad
           </h2>
-          <p className="mt-3 text-lg opacity-90">
+          <p className="mt-3 text-lg text-gray-400">
             Explora las últimas noticias filtrando por categorías, fechas o palabras clave.
           </p>
         </div>
@@ -105,7 +67,7 @@ const BlogContainer = () => {
             </AnimatePresence>
           </motion.div>
         ) : (
-          <p className="text-center text-gray-600 py-20 text-lg">
+          <p className="text-center text-gray-400 py-20 text-lg">
             No se encontraron resultados con los filtros aplicados.
           </p>
         )}
